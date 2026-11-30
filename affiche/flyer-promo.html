@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>MBLashes Promo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#2d241c;--muted:#8a7762;--sand:#ece1d0;--card:#fffcf7;--gold-d:#8d6930;
+    --foil:linear-gradient(105deg,#8a652a 0%,#c69a52 18%,#f3dfa6 33%,#b9883d 48%,#e9cd8a 64%,#a77c35 80%,#d8b66f 100%)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1620px}
+  body{font-family:'Cormorant',serif;color:var(--ink);overflow:hidden}
+  .poster{position:relative;width:1080px;height:1620px;overflow:hidden;
+    background:radial-gradient(ellipse 80% 50% at 50% 0%,#f8f2e8,transparent 70%),var(--sand)}
+  .grain{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.6;z-index:30;pointer-events:none}
+  .foil{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .brush{position:absolute;pointer-events:none;z-index:1}
+  .b1{top:470px;left:-140px;width:1100px;transform:rotate(-8deg)}
+  .b2{bottom:-40px;right:-220px;width:760px;transform:rotate(-12deg)}
+
+  header{position:absolute;top:64px;left:0;right:0;display:flex;flex-direction:column;align-items:center;z-index:5}
+  header img{height:96px}
+  .kicker{margin-top:20px;font-family:'Jost';font-weight:400;font-size:16px;letter-spacing:.46em;color:var(--muted);padding-left:.46em}
+
+  .hero{position:absolute;top:262px;left:0;right:0;text-align:center;z-index:5}
+  .hero h1{font-weight:500;font-size:96px;line-height:1;letter-spacing:.005em}
+  .price{display:flex;align-items:center;justify-content:center;gap:30px;margin-top:6px}
+  .price .n{font-family:'Cormorant';font-weight:500;font-size:270px;line-height:.86;font-variant-numeric:lining-nums;padding:0 8px;letter-spacing:-.02em}
+  .price .side{text-align:left;font-family:'Jost';font-size:18px;color:#6f5d49;letter-spacing:.32em;line-height:1.9;border-left:1px solid rgba(180,138,69,.6);padding-left:28px}
+  .price .side b{display:block;font-family:'Cormorant';font-style:italic;font-weight:500;letter-spacing:0;font-size:36px;color:var(--ink);line-height:1.1}
+
+  .gallery{position:absolute;top:740px;left:70px;right:70px;display:flex;gap:22px;justify-content:center;z-index:5}
+  .ph{flex:1;height:470px;border-radius:200px 200px 10px 10px;overflow:hidden;position:relative;background:#ddd;
+    box-shadow:0 24px 40px -24px rgba(80,55,25,.5)}
+  .ph::after{content:"";position:absolute;inset:8px;border-radius:192px 192px 6px 6px;border:1.2px solid rgba(243,223,166,.85)}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .ph:nth-child(2),.ph:nth-child(4){margin-top:50px}
+  .ph:nth-child(1) img{object-position:58% 50%}
+  .ph:nth-child(2) img{object-position:18% 74%}
+  .ph:nth-child(3) img{object-position:62% 40%}
+  .ph:nth-child(4) img{object-position:60% 30%}
+
+  .date{position:absolute;top:1300px;left:0;right:0;text-align:center;z-index:5}
+  .date .s{display:inline-block;font-family:'Pinyon Script';font-size:88px;color:var(--gold-d);line-height:1;padding:0 20px 18px}
+
+  footer{position:absolute;left:110px;right:110px;bottom:70px;z-index:5;display:flex;justify-content:center;gap:0;
+    border-top:1px solid rgba(180,138,69,.55);padding-top:30px}
+  .soc{flex:1;display:flex;align-items:center;justify-content:center;gap:18px}
+  .soc + .soc{border-left:1px solid rgba(180,138,69,.45)}
+  .soc svg{width:38px;height:38px}
+  .soc span{font-family:'Jost';font-size:14px;letter-spacing:.36em;color:var(--muted);display:block}
+  .soc b{font-family:'Cormorant';font-weight:600;font-size:34px;letter-spacing:.01em;color:var(--ink);line-height:1.1}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="g" x1="0" y1="0" x2="1" y2=".3">
+    <stop offset="0" stop-color="#8a652a"/><stop offset=".25" stop-color="#d1a65c"/><stop offset=".45" stop-color="#f3dfa6"/>
+    <stop offset=".65" stop-color="#b9883d"/><stop offset=".85" stop-color="#e2c27c"/><stop offset="1" stop-color="#9c7433"/></linearGradient>
+  <filter id="rough" x="-10%" y="-30%" width="120%" height="160%">
+    <feTurbulence type="fractalNoise" baseFrequency=".012 .09" numOctaves="4" seed="11" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="40" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".9 .04" numOctaves="2" seed="5" result="s"/>
+    <feColorMatrix in="s" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.55" result="st"/>
+    <feComposite in="d" in2="st" operator="in"/></filter>
+</defs></svg>
+
+<div class="poster">
+  <svg class="grain" width="1080" height="1620"><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .42  0 0 0 0 .32  0 0 0 .2 0"/></filter><rect width="100%" height="100%" filter="url(#gr)"/></svg>
+  <svg class="brush b1" viewBox="0 0 1000 200"><path filter="url(#rough)" fill="url(#g)" opacity=".5"
+    d="M40 120 C 200 70, 420 60, 640 78 S 900 96, 960 88 C 970 112, 940 130, 900 128 C 700 120, 420 118, 230 140 C 140 150, 60 158, 40 120Z"/></svg>
+  <svg class="brush b2" viewBox="0 0 1000 200"><path filter="url(#rough)" fill="url(#g)" opacity=".45"
+    d="M30 110 C 250 60, 520 70, 760 80 S 960 92, 980 100 C 975 128, 900 140, 820 134 C 600 124, 380 130, 180 150 C 90 158, 40 140, 30 110Z"/></svg>
+
+  <header>
+    <img src="logo-mb.png" alt="MB">
+    <div class="kicker">OFFRE SPÉCIALE</div>
+  </header>
+
+  <section class="hero">
+    <h1>Toutes les poses</h1>
+    <div class="price">
+      <div class="n foil">35<span style="margin-left:.08em">€</span></div>
+      <div class="side">RUSSE · MIXTE<br>WHISPY · CAT EYES<b>au même prix</b></div>
+    </div>
+  </section>
+
+  <div class="gallery">
+    <div class="ph"><img src="photos/pose-1.jpg" alt=""></div>
+    <div class="ph"><img src="photos/pose-2.jpg" alt=""></div>
+    <div class="ph"><img src="photos/pose-3.jpg" alt=""></div>
+    <div class="ph"><img src="photos/pose-4.jpg" alt=""></div>
+  </div>
+
+  <div class="date"><div class="s">à partir du 11 décembre</div></div>
+
+  <footer>
+    <div class="soc">
+      <svg viewBox="0 0 24 24" fill="none" stroke="url(#g)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="url(#g)" stroke="none"/></svg>
+      <div><span>INSTAGRAM</span><b>@mb_lashess</b></div>
+    </div>
+    <div class="soc">
+      <svg viewBox="0 0 24 24" fill="none" stroke="url(#g)" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3c3.3 0 5.3 2.5 5.3 5.5v2.2l1.9-.5c.5 0 .7.6.3.9l-2 1.1c.6 2 2.2 3.4 3.5 3.8-.4.8-1.6 1-2.6 1.1l-.4 1.3c-1.4-.2-2.4.1-3.4.9-1 .7-1.8.9-2.6.9s-1.6-.2-2.6-.9c-1-.8-2-1.1-3.4-.9l-.4-1.3c-1-.1-2.2-.3-2.6-1.1 1.3-.4 2.9-1.8 3.5-3.8l-2-1.1c-.4-.3-.2-.9.3-.9l1.9.5V8.5C6.7 5.5 8.7 3 12 3z"/></svg>
+      <div><span>SNAPCHAT</span><b>mb-lashess</b></div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
