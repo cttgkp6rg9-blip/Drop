@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>MBLashes Planning</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#2d241c;--muted:#8a7762;--sand:#ece1d0;--card:#fffcf7;--gold-d:#8d6930;--line:rgba(180,138,69,.35);
+    --foil:linear-gradient(105deg,#8a652a 0%,#c69a52 18%,#f3dfa6 33%,#b9883d 48%,#e9cd8a 64%,#a77c35 80%,#d8b66f 100%)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px}
+  body{font-family:'Cormorant',serif;color:var(--ink);overflow:hidden}
+  .poster{position:relative;width:1080px;height:1920px;overflow:hidden;
+    background:radial-gradient(ellipse 80% 50% at 30% 10%,#f4ecdf,transparent 70%),var(--sand)}
+  .grain{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.6;z-index:30;pointer-events:none}
+  .foil{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .brush{position:absolute;top:150px;left:-160px;width:900px;transform:rotate(-16deg);z-index:1}
+
+  .arch{position:absolute;left:70px;right:70px;top:80px;bottom:150px;background:var(--card);
+    border-radius:470px 470px 18px 18px;box-shadow:0 30px 60px -30px rgba(90,64,30,.35);z-index:2}
+  .arch::before{content:"";position:absolute;inset:20px;border-radius:450px 450px 8px 8px;border:1.3px solid rgba(180,138,69,.7);pointer-events:none}
+  .inner{position:absolute;inset:0;padding:92px 70px 0;display:flex;flex-direction:column;align-items:center}
+
+  .logo{height:104px}
+  .kicker{margin-top:22px;font-family:'Jost';font-size:15px;letter-spacing:.42em;color:var(--muted);padding-left:.42em}
+  h1{margin-top:10px;font-weight:500;font-size:100px;line-height:.95;text-align:center}
+  h1 em{display:block;font-family:'Pinyon Script';font-style:normal;font-weight:400;font-size:72px;padding:0 20px 14px;white-space:nowrap}
+
+  table{width:100%;border-collapse:collapse;margin-top:18px}
+  th{vertical-align:bottom;font-family:'Jost';font-weight:400;font-size:13px;letter-spacing:.3em;color:var(--muted);padding:0 0 12px;text-align:center}
+  th b{display:block;font-family:'Cormorant';font-weight:600;font-size:27px;letter-spacing:0;color:var(--gold-d);margin-top:4px;font-variant-numeric:lining-nums}
+  th:first-child{text-align:left}
+  td{height:47px;border-top:1px solid var(--line)}
+  tr.we td{background:rgba(241,224,191,.32)}
+  td.d{width:210px;white-space:nowrap;padding-left:14px}
+  td.d.sep{border-top:1.5px solid rgba(180,138,69,.75)}
+  tr:has(td.sep) td{border-top:1.5px solid rgba(180,138,69,.75)}
+  .j{display:inline-block;width:62px;font-family:'Jost';font-size:15px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+  .n{font-weight:600;font-size:30px;font-variant-numeric:lining-nums}
+  td.d em{margin-left:12px;font-family:'Pinyon Script';font-style:normal;font-size:28px;color:var(--gold-d)}
+  td.s{text-align:center}
+  td.s i{display:inline-block;width:120px;height:26px;border-radius:13px;border:1.3px solid rgba(180,138,69,.75)}
+  tr:last-child td{border-bottom:1px solid var(--line)}
+
+  .note{margin-top:26px;text-align:center}
+  .note p{font-size:31px;font-style:italic;font-variant-numeric:lining-nums}
+  .note p b{font-style:normal;font-weight:600}
+  .note small{display:block;margin-top:8px;font-family:'Jost';font-size:15px;letter-spacing:.2em;color:var(--muted)}
+
+  .foot{position:absolute;bottom:62px;left:0;right:0;text-align:center;font-family:'Jost';font-size:15px;letter-spacing:.34em;color:var(--muted);z-index:5}
+  .foot b{font-family:'Cormorant';font-weight:600;letter-spacing:.02em;font-size:28px;color:var(--ink);margin:0 6px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="g" x1="0" y1="0" x2="1" y2=".3">
+    <stop offset="0" stop-color="#8a652a"/><stop offset=".25" stop-color="#d1a65c"/><stop offset=".45" stop-color="#f3dfa6"/>
+    <stop offset=".65" stop-color="#b9883d"/><stop offset=".85" stop-color="#e2c27c"/><stop offset="1" stop-color="#9c7433"/></linearGradient>
+  <filter id="rough" x="-10%" y="-30%" width="120%" height="160%">
+    <feTurbulence type="fractalNoise" baseFrequency=".012 .09" numOctaves="4" seed="11" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="40" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".9 .04" numOctaves="2" seed="5" result="s"/>
+    <feColorMatrix in="s" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.55" result="st"/>
+    <feComposite in="d" in2="st" operator="in"/></filter>
+</defs></svg>
+
+<div class="poster">
+  <svg class="grain" width="1080" height="1920"><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .42  0 0 0 0 .32  0 0 0 .2 0"/></filter><rect width="100%" height="100%" filter="url(#gr)"/></svg>
+  <svg class="brush" viewBox="0 0 1000 200"><path filter="url(#rough)" fill="url(#g)" opacity=".55"
+    d="M40 120 C 200 70, 420 60, 640 78 S 900 96, 960 88 C 970 112, 940 130, 900 128 C 700 120, 420 118, 230 140 C 140 150, 60 158, 40 120Z"/></svg>
+
+  <div class="arch"><div class="inner">
+    <img class="logo" src="logo-mb.png" alt="MB">
+    <div class="kicker">DU 11 AU 31 DÉCEMBRE</div>
+    <h1>Planning<em class="foil">créneaux disponibles</em></h1>
+
+    <table>
+      <tr><th>JOUR</th><th>MATIN<b>10h30 – 13h30</b></th><th>APRÈS-MIDI<b>14h30 – 17h30</b></th><th>SOIR<b>18h – 21h</b></th></tr>
+<tr data-w="4"><td class="d"><span class="j">Ven.</span><span class="n">11</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
+<tr class="we" data-w="5"><td class="d"><span class="j">Sam.</span><span class="n">12</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
+<tr class="we" data-w="6"><td class="d"><span class="j">Dim.</span><span class="n">13</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
+<tr data-w="0"><td class="d sep"><span class="j">Lun.</span><span class="n">14</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
+<tr data-w="1"><td class="d"><span class="j">Mar.</span><span class="n">15</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
+<tr data-w="2"><td class="d"><span class="j">Mer.</span><span class="n">16</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
+<tr data-w="3"><td class="d"><span class="j">Jeu.</span><span class="n">17</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
+<tr data-w="4"><td class="d"><span class="j">Ven.</span><span class="n">18</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
+<tr class="we" data-w="5"><td class="d"><span class="j">Sam.</span><span class="n">19</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
+<tr class="we" data-w="6"><td class="d"><span class="j">Dim.</span><span class="n">20</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
+<tr data-w="0"><td class="d sep"><span class="j">Lun.</span><span class="n">21</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
+<tr data-w="1"><td class="d"><span class="j">Mar.</span><span class="n">22</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
+<tr data-w="2"><td class="d"><span class="j">Mer.</span><span class="n">23</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
+<tr data-w="3"><td class="d"><span class="j">Jeu.</span><span class="n">24</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
+<tr data-w="4"><td class="d"><span class="j">Ven.</span><span class="n">25</span><em>Noël</em></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
+<tr class="we" data-w="5"><td class="d"><span class="j">Sam.</span><span class="n">26</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
+<tr class="we" data-w="6"><td class="d"><span class="j">Dim.</span><span class="n">27</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
+<tr data-w="0"><td class="d sep"><span class="j">Lun.</span><span class="n">28</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
+<tr data-w="1"><td class="d"><span class="j">Mar.</span><span class="n">29</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
+<tr data-w="2"><td class="d"><span class="j">Mer.</span><span class="n">30</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
+<tr data-w="3"><td class="d"><span class="j">Jeu.</span><span class="n">31</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
+    </table>
+
+    <div class="note">
+      <p>Les poses durent <b>3 heures maximum</b>.</p>
+      <small>RÉSERVATION PAR DM</small>
+    </div>
+  </div></div>
+
+  <div class="foot">INSTAGRAM <b>@mb_lashess</b> · SNAP <b>mb-lashesss</b> · TIKTOK <b>mblashess</b></div>
+</div>
+</body>
+</html>
