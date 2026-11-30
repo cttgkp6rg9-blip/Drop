@@ -5,50 +5,51 @@
 <title>MBLashes Planning</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#2d241c;--muted:#8a7762;--sand:#ece1d0;--card:#fffcf7;--gold-d:#8d6930;--line:rgba(180,138,69,.35);
+  :root{--ink:#2d241c;--muted:#8a7762;--sand:#ece1d0;--card:#fffcf7;--gold-d:#8d6930;
     --foil:linear-gradient(105deg,#8a652a 0%,#c69a52 18%,#f3dfa6 33%,#b9883d 48%,#e9cd8a 64%,#a77c35 80%,#d8b66f 100%)}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:1080px;height:1920px}
   body{font-family:'Cormorant',serif;color:var(--ink);overflow:hidden}
   .poster{position:relative;width:1080px;height:1920px;overflow:hidden;
-    background:radial-gradient(ellipse 80% 50% at 30% 10%,#f4ecdf,transparent 70%),var(--sand)}
+    background:radial-gradient(ellipse 80% 40% at 50% 0%,#f8f2e8,transparent 70%),var(--sand)}
   .grain{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.6;z-index:30;pointer-events:none}
   .foil{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .brush{position:absolute;top:150px;left:-160px;width:900px;transform:rotate(-16deg);z-index:1}
+  .brush{position:absolute;pointer-events:none;z-index:1}
+  .b1{top:250px;left:-120px;width:900px;transform:rotate(-7deg)}
+  .b2{bottom:-90px;right:-220px;width:760px;transform:rotate(-12deg)}
 
-  .arch{position:absolute;left:70px;right:70px;top:80px;bottom:150px;background:var(--card);
-    border-radius:470px 470px 18px 18px;box-shadow:0 30px 60px -30px rgba(90,64,30,.35);z-index:2}
-  .arch::before{content:"";position:absolute;inset:20px;border-radius:450px 450px 8px 8px;border:1.3px solid rgba(180,138,69,.7);pointer-events:none}
-  .inner{position:absolute;inset:0;padding:92px 70px 0;display:flex;flex-direction:column;align-items:center}
+  header{position:absolute;top:80px;left:60px;right:60px;z-index:5;display:flex;align-items:flex-end;justify-content:space-between}
+  header .l .kicker{font-family:'Jost';font-size:16px;letter-spacing:.42em;color:var(--muted)}
+  header h1{font-weight:500;font-size:150px;line-height:.85;margin-top:18px;letter-spacing:-.01em}
+  header h1 em{display:block;font-family:'Pinyon Script';font-style:normal;font-weight:400;font-size:74px;line-height:1.1;margin:6px 0 0 120px;padding:0 20px 14px 0}
+  header img{height:120px;margin-bottom:40px}
 
-  .logo{height:104px}
-  .kicker{margin-top:22px;font-family:'Jost';font-size:15px;letter-spacing:.42em;color:var(--muted);padding-left:.42em}
-  h1{margin-top:10px;font-weight:500;font-size:100px;line-height:.95;text-align:center}
-  h1 em{display:block;font-family:'Pinyon Script';font-style:normal;font-weight:400;font-size:72px;padding:0 20px 14px;white-space:nowrap}
+  .legend{position:absolute;top:450px;left:60px;right:60px;z-index:5;display:flex;gap:14px}
+  .legend div{flex:1;background:var(--card);border:1.2px solid rgba(180,138,69,.55);border-radius:14px;padding:16px 10px;text-align:center}
+  .legend span{display:block;font-family:'Jost';font-size:13px;letter-spacing:.32em;color:var(--muted)}
+  .legend b{font-weight:600;font-size:31px;font-variant-numeric:lining-nums;color:var(--ink)}
 
-  table{width:100%;border-collapse:collapse;margin-top:18px}
-  th{vertical-align:bottom;font-family:'Jost';font-weight:400;font-size:13px;letter-spacing:.3em;color:var(--muted);padding:0 0 12px;text-align:center}
-  th b{display:block;font-family:'Cormorant';font-weight:600;font-size:27px;letter-spacing:0;color:var(--gold-d);margin-top:4px;font-variant-numeric:lining-nums}
-  th:first-child{text-align:left}
-  td{height:47px;border-top:1px solid var(--line)}
-  tr.we td{background:rgba(241,224,191,.32)}
-  td.d{width:210px;white-space:nowrap;padding-left:14px}
-  td.d.sep{border-top:1.5px solid rgba(180,138,69,.75)}
-  tr:has(td.sep) td{border-top:1.5px solid rgba(180,138,69,.75)}
-  .j{display:inline-block;width:62px;font-family:'Jost';font-size:15px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
-  .n{font-weight:600;font-size:30px;font-variant-numeric:lining-nums}
-  td.d em{margin-left:12px;font-family:'Pinyon Script';font-style:normal;font-size:28px;color:var(--gold-d)}
-  td.s{text-align:center}
-  td.s i{display:inline-block;width:120px;height:26px;border-radius:13px;border:1.3px solid rgba(180,138,69,.75)}
-  tr:last-child td{border-bottom:1px solid var(--line)}
+  .cal{position:absolute;top:590px;left:60px;right:60px;z-index:5;background:var(--card);border-radius:22px;padding:26px 20px 22px;
+    box-shadow:0 30px 60px -30px rgba(90,64,30,.35)}
+  .cal::before{content:"";position:absolute;inset:9px;border-radius:15px;border:1px solid rgba(180,138,69,.45);pointer-events:none}
+  .dow,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+  .dow div{text-align:center;font-family:'Jost';font-size:14px;letter-spacing:.3em;color:var(--gold-d);padding:0 0 14px .3em}
+  .day{height:240px;border-radius:12px;background:#fbf5ea;padding:12px 9px;position:relative;display:flex;flex-direction:column}
+  .day.we{background:#f5ead6}
+  .day.off{background:transparent;border:1px dashed rgba(180,138,69,.3)}
+  .day.off b{color:rgba(138,119,98,.45)}
+  .day b{font-weight:600;font-size:40px;line-height:1;font-variant-numeric:lining-nums}
+  .day .mo{position:absolute;top:18px;right:10px;font-family:'Jost';font-size:12px;letter-spacing:.1em;color:rgba(138,119,98,.6)}
+  .day em{position:absolute;top:10px;right:9px;font-family:'Pinyon Script';font-style:normal;font-size:28px;color:var(--gold-d)}
+  .sl{margin-top:auto;display:flex;flex-direction:column;gap:7px}
+  .sl i{font-style:normal;display:block;text-align:center;font-family:'Jost';font-weight:400;font-size:15px;letter-spacing:.02em;
+    border:1.2px solid rgba(180,138,69,.7);border-radius:999px;padding:5px 0;background:var(--card);color:var(--ink)}
 
-  .note{margin-top:26px;text-align:center}
-  .note p{font-size:31px;font-style:italic;font-variant-numeric:lining-nums}
+  .note{position:absolute;top:1680px;left:0;right:0;text-align:center;z-index:5}
+  .note p{font-size:34px;font-style:italic;font-variant-numeric:lining-nums}
   .note p b{font-style:normal;font-weight:600}
-  .note small{display:block;margin-top:8px;font-family:'Jost';font-size:15px;letter-spacing:.2em;color:var(--muted)}
-
-  .foot{position:absolute;bottom:62px;left:0;right:0;text-align:center;font-family:'Jost';font-size:15px;letter-spacing:.34em;color:var(--muted);z-index:5}
-  .foot b{font-family:'Cormorant';font-weight:600;letter-spacing:.02em;font-size:28px;color:var(--ink);margin:0 6px}
+  .foot{position:absolute;bottom:52px;left:0;right:0;text-align:center;font-family:'Jost';font-size:14px;letter-spacing:.32em;color:var(--muted);z-index:5}
+  .foot b{font-family:'Cormorant';font-weight:600;letter-spacing:.02em;font-size:27px;color:var(--ink);margin:0 6px}
 </style>
 </head>
 <body>
@@ -66,45 +67,60 @@
 
 <div class="poster">
   <svg class="grain" width="1080" height="1920"><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .42  0 0 0 0 .32  0 0 0 .2 0"/></filter><rect width="100%" height="100%" filter="url(#gr)"/></svg>
-  <svg class="brush" viewBox="0 0 1000 200"><path filter="url(#rough)" fill="url(#g)" opacity=".55"
+  <svg class="brush b1" viewBox="0 0 1000 200"><path filter="url(#rough)" fill="url(#g)" opacity=".5"
     d="M40 120 C 200 70, 420 60, 640 78 S 900 96, 960 88 C 970 112, 940 130, 900 128 C 700 120, 420 118, 230 140 C 140 150, 60 158, 40 120Z"/></svg>
+  <svg class="brush b2" viewBox="0 0 1000 200"><path filter="url(#rough)" fill="url(#g)" opacity=".4"
+    d="M30 110 C 250 60, 520 70, 760 80 S 960 92, 980 100 C 975 128, 900 140, 820 134 C 600 124, 380 130, 180 150 C 90 158, 40 140, 30 110Z"/></svg>
 
-  <div class="arch"><div class="inner">
-    <img class="logo" src="logo-mb.png" alt="MB">
-    <div class="kicker">DU 11 AU 31 DÉCEMBRE</div>
-    <h1>Planning<em class="foil">créneaux disponibles</em></h1>
-
-    <table>
-      <tr><th>JOUR</th><th>MATIN<b>10h30 – 13h30</b></th><th>APRÈS-MIDI<b>14h30 – 17h30</b></th><th>SOIR<b>18h – 21h</b></th></tr>
-<tr data-w="4"><td class="d"><span class="j">Ven.</span><span class="n">11</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
-<tr class="we" data-w="5"><td class="d"><span class="j">Sam.</span><span class="n">12</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
-<tr class="we" data-w="6"><td class="d"><span class="j">Dim.</span><span class="n">13</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
-<tr data-w="0"><td class="d sep"><span class="j">Lun.</span><span class="n">14</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
-<tr data-w="1"><td class="d"><span class="j">Mar.</span><span class="n">15</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
-<tr data-w="2"><td class="d"><span class="j">Mer.</span><span class="n">16</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
-<tr data-w="3"><td class="d"><span class="j">Jeu.</span><span class="n">17</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
-<tr data-w="4"><td class="d"><span class="j">Ven.</span><span class="n">18</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
-<tr class="we" data-w="5"><td class="d"><span class="j">Sam.</span><span class="n">19</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
-<tr class="we" data-w="6"><td class="d"><span class="j">Dim.</span><span class="n">20</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
-<tr data-w="0"><td class="d sep"><span class="j">Lun.</span><span class="n">21</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
-<tr data-w="1"><td class="d"><span class="j">Mar.</span><span class="n">22</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
-<tr data-w="2"><td class="d"><span class="j">Mer.</span><span class="n">23</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
-<tr data-w="3"><td class="d"><span class="j">Jeu.</span><span class="n">24</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
-<tr data-w="4"><td class="d"><span class="j">Ven.</span><span class="n">25</span><em>Noël</em></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
-<tr class="we" data-w="5"><td class="d"><span class="j">Sam.</span><span class="n">26</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
-<tr class="we" data-w="6"><td class="d"><span class="j">Dim.</span><span class="n">27</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
-<tr data-w="0"><td class="d sep"><span class="j">Lun.</span><span class="n">28</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
-<tr data-w="1"><td class="d"><span class="j">Mar.</span><span class="n">29</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
-<tr data-w="2"><td class="d"><span class="j">Mer.</span><span class="n">30</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
-<tr data-w="3"><td class="d"><span class="j">Jeu.</span><span class="n">31</span></td><td class="s"><i></i></td><td class="s"><i></i></td><td class="s"><i></i></td></tr>
-    </table>
-
-    <div class="note">
-      <p>Les poses durent <b>3 heures maximum</b>.</p>
-      <small>RÉSERVATION PAR DM</small>
+  <header>
+    <div class="l">
+      <div class="kicker">PLANNING · DU 11 AU 31</div>
+      <h1>Décembre<em class="foil">mes disponibilités</em></h1>
     </div>
-  </div></div>
+    <img src="logo-mb.png" alt="MB">
+  </header>
 
+  <div class="legend">
+    <div><span>MATIN</span><b>10h30 – 13h30</b></div>
+    <div><span>APRÈS-MIDI</span><b>14h30 – 17h30</b></div>
+    <div><span>SOIR</span><b>18h – 21h</b></div>
+  </div>
+
+  <div class="cal">
+    <div class="dow"><div>LUN</div><div>MAR</div><div>MER</div><div>JEU</div><div>VEN</div><div>SAM</div><div>DIM</div></div>
+    <div class="grid">
+      <div class="day off"><b>7</b><div class="sl"></div></div>
+      <div class="day off"><b>8</b><div class="sl"></div></div>
+      <div class="day off"><b>9</b><div class="sl"></div></div>
+      <div class="day off"><b>10</b><div class="sl"></div></div>
+      <div class="day"><b>11</b><div class="sl"><i>10h30</i><i>14h30</i><i>18h</i></div></div>
+      <div class="day we"><b>12</b><div class="sl"><i>10h30</i><i>14h30</i><i>18h</i></div></div>
+      <div class="day we"><b>13</b><div class="sl"><i>10h30</i><i>14h30</i><i>18h</i></div></div>
+      <div class="day"><b>14</b><div class="sl"><i>10h30</i><i>14h30</i><i>18h</i></div></div>
+      <div class="day"><b>15</b><div class="sl"><i>10h30</i><i>14h30</i><i>18h</i></div></div>
+      <div class="day"><b>16</b><div class="sl"><i>10h30</i><i>14h30</i><i>18h</i></div></div>
+      <div class="day"><b>17</b><div class="sl"><i>10h30</i><i>14h30</i><i>18h</i></div></div>
+      <div class="day"><b>18</b><div class="sl"><i>10h30</i><i>14h30</i><i>18h</i></div></div>
+      <div class="day we"><b>19</b><div class="sl"><i>10h30</i><i>14h30</i><i>18h</i></div></div>
+      <div class="day we"><b>20</b><div class="sl"><i>10h30</i><i>14h30</i><i>18h</i></div></div>
+      <div class="day"><b>21</b><div class="sl"><i>10h30</i><i>14h30</i><i>18h</i></div></div>
+      <div class="day"><b>22</b><div class="sl"><i>10h30</i><i>14h30</i><i>18h</i></div></div>
+      <div class="day"><b>23</b><div class="sl"><i>10h30</i><i>14h30</i><i>18h</i></div></div>
+      <div class="day"><b>24</b><div class="sl"><i>10h30</i><i>14h30</i><i>18h</i></div></div>
+      <div class="day"><b>25</b><em>Noël</em><div class="sl"><i>10h30</i><i>14h30</i><i>18h</i></div></div>
+      <div class="day we"><b>26</b><div class="sl"><i>10h30</i><i>14h30</i><i>18h</i></div></div>
+      <div class="day we"><b>27</b><div class="sl"><i>10h30</i><i>14h30</i><i>18h</i></div></div>
+      <div class="day"><b>28</b><div class="sl"><i>10h30</i><i>14h30</i><i>18h</i></div></div>
+      <div class="day"><b>29</b><div class="sl"><i>10h30</i><i>14h30</i><i>18h</i></div></div>
+      <div class="day"><b>30</b><div class="sl"><i>10h30</i><i>14h30</i><i>18h</i></div></div>
+      <div class="day"><b>31</b><div class="sl"><i>10h30</i><i>14h30</i><i>18h</i></div></div>
+      <div class="day off"><b>1</b><span class="mo">janv.</span><div class="sl"></div></div>
+      <div class="day off we"><b>2</b><div class="sl"></div></div>
+      <div class="day off we"><b>3</b><div class="sl"></div></div>
+    </div>
+  </div>
+
+  <div class="note"><p>Les poses durent <b>3 heures maximum</b>.</p></div>
   <div class="foot">INSTAGRAM <b>@mb_lashess</b> · SNAP <b>mb-lashesss</b> · TIKTOK <b>mblashess</b></div>
 </div>
 </body>

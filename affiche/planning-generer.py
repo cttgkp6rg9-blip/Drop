@@ -1,11 +1,16 @@
-import datetime as d
-J=['Lun.','Mar.','Mer.','Jeu.','Ven.','Sam.','Dim.']
-rows=[]
-for i in range(11,32):
-    x=d.date(2026,12,i); wd=x.weekday()
-    tag='<em>Noël</em>' if i==25 else ''
-    cls=' class="we"' if wd>=5 else ''
-    sep=' sep' if wd==0 and i!=11 else ''
-    rows.append(f'<tr{cls} data-w="{wd}"><td class="d{sep}"><span class="j">{J[wd]}</span><span class="n">{i}</span>{tag}</td>'+''.join('<td class="s"><i></i></td>' for _ in range(3))+'</tr>')
-html=open('./planning.tpl.html').read().replace('{{ROWS}}','\n'.join(rows))
-open('./planning.html','w').write(html)
+# Génère planning.html (calendrier) à partir de planning.tpl.html
+import datetime as d, pathlib
+here=pathlib.Path(__file__).parent
+start=d.date(2026,12,7); first=d.date(2026,12,11); last=d.date(2026,12,31)
+cells=[]
+for k in range(28):
+    x=start+d.timedelta(days=k)
+    if x.day==1 or k==0 or x==first: pass
+    on=first<=x<=last
+    cls='day'+('' if on else ' off')+(' we' if x.weekday()>=5 else '')
+    lab=f'<span class="mo">{"janv." if x.month==1 else ""}</span>' if x.month==1 and x.day==1 else ''
+    tag='<em>Noël</em>' if (x.month,x.day)==(12,25) else ''
+    slots=''.join(f'<i>{h}</i>' for h in ('10h30','14h30','18h')) if on else ''
+    cells.append(f'<div class="{cls}"><b>{x.day}</b>{lab}{tag}<div class="sl">{slots}</div></div>')
+tpl=(here/'planning.tpl.html').read_text()
+(here/'planning.html').write_text(tpl.replace('{{CELLS}}','\n      '.join(cells)))
